@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYE skyline countdown</title>
+<meta name="claude:search" content="A TV-friendly New Year's Eve countdown in a cozy Roku City screensaver style. A full-screen carousel that rotates through three purple night skylines in a 16:9 TV frame, New York, Chicago and Los Angeles, each with its landmarks and a live timer to local midnight, then fireworks, with a cartoon party host who calls out each city. Made to AirPlay to a television.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#2a1060;color:#fff;font-family:Fredoka,system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(circle at 82% 14%,#c9a8ff55,transparent 18%),linear-gradient(#1a0a45 0%,#3b1680 50%,#6a2fae 100%);overflow:hidden}
+#moon{position:absolute;right:120px;top:60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,#e6d8ff 70%);box-shadow:0 0 90px 30px #c9a8ff88}
+#moon i{position:absolute;border-radius:50%;background:#cbb6f2}
+header{position:relative;text-align:center;padding:36px 0 10px;z-index:3}
+h1{margin:0;font-size:84px;line-height:1;font-weight:700;text-shadow:0 6px 0 #0004}
+h1 b{color:#ffd86b}
+#clock{font-size:26px;opacity:.85;margin-top:8px}
+#chips{position:absolute;left:40px;top:40px;display:flex;flex-direction:column;gap:10px;z-index:4}
+.chip{font-size:24px;padding:8px 20px;border-radius:99px;background:#ffffff14;border:2px solid transparent;font-variant-numeric:tabular-nums;transition:.6s}
+.chip.on{border-color:#ffd86b;background:#ffd86b22}
+.chip b{font-weight:700;margin-right:10px}
+h1{font-size:64px!important}
+#cities{position:relative;z-index:2}
+.city{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(120px);transition:opacity 1.2s ease,transform 1.2s ease}
+.city.on{opacity:1;transform:none}
+.city.gone{transform:translateX(-120px)}
+.top{padding:28px 20px 0;text-align:center;z-index:2}
+.name{display:inline-block;font-size:44px;font-weight:700;letter-spacing:6px;text-transform:uppercase;padding:8px 26px;border:2px solid #ff7ab655;border-radius:99px;background:#ffffff10}
+.tz{font-size:22px;opacity:.8;margin-top:12px}
+.cd{display:flex;justify-content:center;gap:14px;margin-top:20px}
+.box{width:230px;padding:18px 0 12px;border-radius:24px;background:linear-gradient(#3d1a80,#24084f);border:2px solid #9b6ae866;box-shadow:inset 0 0 30px #0006}
+.box:last-child{border-color:#ff7ab6aa}
+.box b{display:block;font-size:150px;line-height:1;font-variant-numeric:tabular-nums}
+.box:last-child b{color:#ffa8cf}
+.box span{font-size:22px;letter-spacing:5px;color:#c9a8ff}
+.big{font-size:260px;line-height:1;color:#ffd86b;font-weight:700;text-shadow:0 0 40px #ffd86b88}
+.happy{font-size:120px;line-height:1.1;color:#ffd86b;font-weight:700;animation:pop 1s ease-in-out infinite alternate}
+.happy small{display:block;font-size:26px;color:#fff;opacity:.85;font-weight:500}
+@keyframes pop{to{transform:scale(1.06)}}
+svg.scene{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:-1}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.car{animation:drive linear infinite}
+@keyframes drive{from{transform:translateX(-360px)}to{transform:translateX(760px)}}
+.win{animation:blink 6s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.star{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+#fs{position:fixed;right:16px;bottom:16px;z-index:5;background:#0008;color:#fff;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-size:16px;min-height:44px;cursor:pointer;opacity:.5}
+#fs:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.car,.win,.star,.happy{animation:none}}
+
+#host{position:absolute;right:50px;bottom:40px;width:300px;z-index:6;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-2deg)}}
+#bubble{position:absolute;right:230px;bottom:250px;width:520px;z-index:6;background:#fff;color:#2a0f5c;border-radius:34px;padding:24px 30px;font-size:34px;line-height:1.2;font-weight:700;box-shadow:0 12px 40px #0008;transition:opacity .4s,transform .4s;transform-origin:bottom right}
+#bubble:after{content:"";position:absolute;right:30px;bottom:-26px;border:18px solid transparent;border-top:30px solid #fff;border-right:0}
+#bubble.hide{opacity:0;transform:scale(.85)}
+#mouth{transform-origin:150px 196px;transition:transform .08s}
+#talk{position:fixed;left:16px;bottom:16px;z-index:7;background:#0008;color:#fff;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-size:16px;min-height:44px;cursor:pointer;opacity:.6}
+@media(prefers-reduced-motion:reduce){#host{animation:none}}
+</style></head><body>
+<div id="stage"><div id="moon"><i style="left:40px;top:50px;width:30px;height:30px"></i><i style="left:100px;top:40px;width:20px;height:20px"></i><i style="left:90px;top:100px;width:34px;height:34px"></i></div>
+<div id="chips"></div><header><h1>New Year's Eve <b>2027</b></h1><div id="clock"></div></header>
+<main id="cities"></main><canvas id="fw"></canvas><div id="bubble" class="hide"></div>
+<svg id="host" viewBox="0 0 300 360" aria-label="Party host">
+ <ellipse cx="150" cy="345" rx="90" ry="12" fill="#0006"/>
+ <path d="M90 250 Q150 230 210 250 L225 340 L75 340Z" fill="#ff5a9e"/>
+ <path d="M130 250 L150 290 L170 250" fill="#fff"/><path d="M140 262 L150 272 L160 262 L150 282Z" fill="#2a0f5c"/>
+ <rect x="50" y="255" width="40" height="18" rx="9" fill="#ff5a9e" transform="rotate(-35 70 264)"/>
+ <g id="arm"><rect x="205" y="240" width="60" height="18" rx="9" fill="#ff5a9e" transform="rotate(-50 215 250)"/><circle cx="262" cy="200" r="14" fill="#ffd9b0"/><rect x="255" y="150" width="14" height="40" rx="4" fill="#ffd86b" transform="rotate(10 262 170)"/><circle cx="266" cy="146" r="9" fill="#fff"/></g>
+ <circle cx="150" cy="160" r="90" fill="#ffd9b0"/>
+ <path d="M70 130 Q80 60 150 62 Q225 60 232 132 Q200 100 150 104 Q100 100 70 130Z" fill="#3b1680"/>
+ <path d="M104 74 L150 0 L196 74Z" fill="#ffd86b"/><circle cx="150" cy="0" r="10" fill="#ff5a9e"/>
+ <path d="M118 56 L128 40 M150 56 L150 30 M182 56 L172 40" stroke="#ff5a9e" stroke-width="6" stroke-linecap="round"/>
+ <g id="eyes"><circle cx="118" cy="158" r="11" fill="#2a0f5c"/><circle cx="182" cy="158" r="11" fill="#2a0f5c"/><circle cx="122" cy="154" r="4" fill="#fff"/><circle cx="186" cy="154" r="4" fill="#fff"/></g>
+ <circle cx="96" cy="190" r="12" fill="#ff9ab8" opacity=".6"/><circle cx="204" cy="190" r="12" fill="#ff9ab8" opacity=".6"/>
+ <ellipse id="mouth" cx="150" cy="200" rx="22" ry="12" fill="#7a1f3d"/>
+</svg>
+</div>
+<button id="fs" type="button">Full screen</button><button id="talk" type="button">Host voice: off</button>
+<script>
+{
+const C=[
+ {id:'ny',name:'New York',tz:'America/New_York',abbr:'Eastern',target:Date.UTC(2027,0,1,5),sky:'linear-gradient(#0e1440,#2b2a7a 60%,#5a3c9c)'},
+ {id:'chi',name:'Chicago',tz:'America/Chicago',abbr:'Central',target:Date.UTC(2027,0,1,6),sky:'linear-gradient(#0a2240,#1d4a7a 60%,#3e6fa8)'},
+ {id:'la',name:'Los Angeles',tz:'America/Los_Angeles',abbr:'Pacific',target:Date.UTC(2027,0,1,8),sky:'linear-gradient(#2a0f45,#7a2e7a 55%,#e0708a)'}
+];
+const W=400,H=300;
+const rnd=s=>()=>(s=(s*9301+49297)%233280)/233280;
+function windows(x,y,w,h,r,col){let o='';for(let yy=y+8;yy<y+h-6;yy+=12)for(let xx=x+5;xx<x+w-7;xx+=10)if(r()>.35)o+=`<rect class="${r()>.85?'win':''}" x="${xx}" y="${yy}" width="5" height="6" rx="1" fill="${col}" style="animation-delay:${(r()*6).toFixed(1)}s"/>`;return o}
+function bldg(x,w,h,fill,r,col='#ffe08a'){const y=H-40-h;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"/>`+windows(x,y,w,h,r,col)}
+function stars(r){let o='';for(let i=0;i<70;i++)o+=`<circle class="star" cx="${(r()*1000-300).toFixed(0)}" cy="${(r()*140).toFixed(0)}" r="${(r()*1.4+.4).toFixed(1)}" fill="#fff" style="animation-delay:${(r()*3).toFixed(1)}s"/>`;return o}
+function street(col,lane){return `<rect x="-300" y="${H-40}" width="1000" height="40" fill="${col}"/><rect x="-300" y="${H-22}" width="1000" height="3" fill="${lane}" opacity=".6"/>`+
+ [['#0d0420',0,9],['#110628',3,12],['#0d0420',6,10],['#110628',1.5,14]].map(([c,d,t],i)=>`<g class="car" style="animation-duration:${t}s;animation-delay:-${d}s"><rect x="0" y="${H-(i%2?18:34)}" width="34" height="12" rx="5" fill="${c}"/><rect x="7" y="${H-(i%2?24:40)}" width="18" height="8" rx="3" fill="${c}"/><circle cx="8" cy="${H-(i%2?6:22)}" r="3.5" fill="#05010d"/><circle cx="26" cy="${H-(i%2?6:22)}" r="3.5" fill="#05010d"/><rect x="31" y="${H-(i%2?15:31)}" width="4" height="3" fill="#fff8b0"/><rect x="-1" y="${H-(i%2?15:31)}" width="3" height="3" fill="#ff4d6d"/><rect x="9" y="${H-(i%2?23:39)}" width="14" height="4" rx="1" fill="#ffd86b" opacity=".55"/></g>`).join('')}
+function ny(){const r=rnd(7);let s=stars(r);
+ s+=`<circle cx="330" cy="50" r="18" fill="#fff6d0"/>`;
+ s+=bldg(0,48,120,'#22104a',r)+bldg(44,40,150,'#1b0c3e',r)+bldg(280,50,130,'#261252',r)+bldg(326,40,100,'#1d0d42',r)+bldg(362,40,160,'#241150',r);
+ // Empire State
+ s+=`<g fill="#160833"><rect x="150" y="90" width="60" height="170"/><rect x="160" y="60" width="40" height="32"/><rect x="170" y="38" width="20" height="24"/><rect x="176" y="20" width="8" height="20"/><rect x="179" y="4" width="2" height="18" fill="#ffd84a"/></g>`+windows(150,90,60,170,r,'#ffe08a')+`<rect x="170" y="38" width="20" height="6" fill="#ff5a8a"/><rect x="170" y="46" width="20" height="6" fill="#5ad1ff"/>`;
+ // Times Square tower with ball
+ s+=`<rect x="220" y="120" width="44" height="140" fill="#1b0b3d"/><rect x="224" y="150" width="36" height="22" rx="2" fill="#ff5a8a"/><rect x="224" y="176" width="36" height="16" rx="2" fill="#5ad1ff"/><text x="242" y="206" font-size="11" text-anchor="middle" fill="#ffd84a" font-family="Fredoka">2027</text><rect x="241" y="70" width="2" height="52" fill="#ccc"/><circle id="ball" cx="242" cy="74" r="9" fill="#e8f4ff" stroke="#9fd8ff" stroke-width="2"/>`;
+ // Statue of Liberty silhouette
+ s+=`<g fill="#5fbf9a"><rect x="96" y="200" width="30" height="60" rx="2"/><path d="M104 200 L118 200 L115 150 L107 150Z"/><circle cx="111" cy="145" r="7"/><rect x="117" y="118" width="4" height="30"/></g><circle cx="119" cy="114" r="5" fill="#ffd84a"/>`;
+ return s+street('#120628','#ffd84a')}
+function chi(){const r=rnd(11);let s=stars(r);
+ s+=bldg(0,44,110,'#22104a',r)+bldg(40,38,140,'#1b0c3e',r)+bldg(300,46,120,'#22104a',r)+bldg(342,58,90,'#1d0d42',r);
+ // Willis Tower
+ s+=`<g fill="#140731"><rect x="120" y="70" width="28" height="190"/><rect x="146" y="40" width="28" height="220"/><rect x="172" y="90" width="26" height="170"/><rect x="152" y="12" width="3" height="30"/><rect x="165" y="16" width="3" height="26"/></g>`+windows(120,70,78,190,r,'#fff0a0')+`<circle cx="153" cy="12" r="2.5" fill="#ff5a5f"/><circle cx="166" cy="16" r="2.5" fill="#ff5a5f"/>`;
+ // Hancock
+ s+=`<path d="M220 260 L226 80 L256 80 L262 260Z" fill="#180a38"/><path d="M226 80 L262 260 M256 80 L220 260 M224 140 L258 140 M222 200 L260 200" stroke="#5a2f9a" stroke-width="2"/><rect x="232" y="50" width="2" height="30" fill="#ccc"/><rect x="248" y="50" width="2" height="30" fill="#ccc"/>`;
+ // The Bean
+ s+=`<ellipse cx="90" cy="248" rx="38" ry="18" fill="#c9d6e8"/><ellipse cx="80" cy="242" rx="22" ry="7" fill="#fff" opacity=".6"/><ellipse cx="90" cy="262" rx="10" ry="5" fill="#2a1060"/>`;
+ // river
+ s+=`<rect x="270" y="250" width="130" height="10" fill="#2fa58c"/>`;
+ return s+street('#120628','#fff')}
+function la(){const r=rnd(5);let s=stars(r);
+ // hills + Hollywood sign
+ s+=`<path d="M0 170 Q80 110 170 150 T400 130 L400 260 L0 260Z" fill="#2a0f5c"/><text x="130" y="142" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka" letter-spacing="3" transform="rotate(-6 200 140)">HOLLYWOOD</text>`;
+ // Griffith Observatory
+ s+=`<g fill="#e8dcc8"><rect x="300" y="108" width="60" height="16"/><path d="M314 108 a16 16 0 0 1 32 0Z"/><path d="M298 116 a6 6 0 0 1 12 0Z"/><path d="M350 116 a6 6 0 0 1 12 0Z"/></g>`;
+ s+=bldg(150,42,110,'#22104a',r,'#ffc27a')+bldg(188,36,80,'#1b0c3e',r,'#ffc27a')+bldg(222,44,130,'#261252',r,'#ffc27a');
+ // Capitol Records
+ s+=`<g fill="#170934"><rect x="268" y="150" width="8" height="110"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="290" cy="${160+i*16}" rx="${14+i*2}" ry="6"/>`).join('')}<rect x="286" y="130" width="3" height="30" fill="#ccc"/></g><circle cx="287.5" cy="128" r="3" fill="#ff5a5f"/>`;
+ // palms
+ const palm=(x,h)=>`<path d="M${x} 260 Q${x+4} ${260-h/2} ${x+2} ${260-h}" stroke="#13072c" stroke-width="5" fill="none"/>`+[-60,-20,20,60,100,140].map(a=>`<path d="M${x+2} ${260-h} q${Math.cos(a*Math.PI/180)*22} ${-12+Math.abs(a-40)/6} ${Math.cos(a*Math.PI/180)*34} ${8+Math.abs(a-40)/5}" stroke="#13072c" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+ s+=palm(30,110)+palm(80,80)+palm(120,120)+palm(380,100);
+ return s+street('#120628','#ffc27a')}
+function fill(r,col){let o='';for(let x=-300;x<0;){const w=30+r()*30|0;o+=bldg(x,w,60+r()*140|0,r()>.5?'#1b0c3e':'#22104a',r,col);x+=w-4}for(let x=400;x<700;){const w=30+r()*30|0;o+=bldg(x,w,60+r()*140|0,r()>.5?'#1b0c3e':'#22104a',r,col);x+=w-4}return o}
+const SC={ny:()=>fill(rnd(3),'#ffe08a')+ny(),chi:()=>fill(rnd(4),'#fff0a0')+chi(),la:()=>fill(rnd(9),'#ffc27a')+la()};
+document.getElementById('cities').innerHTML=C.map(c=>`<section class="city" id="${c.id}"><div class="top"><div class="name">${c.name}</div><div class="tz"></div><div class="cd"></div></div><svg class="scene" viewBox="-300 0 1000 ${H}" preserveAspectRatio="xMidYMax meet">${SC[c.id]()}</svg></section>`).join('');
+const pad=n=>String(n).padStart(2,'0');
+const cv=document.getElementById('fw'),ctx=cv.getContext('2d'),P=[];
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080),w=innerWidth/k,h=innerHeight/k;st.style.width=w+'px';st.style.height=h+'px';st.style.transform=`translate(-50%,-50%) scale(${k})`;cv.width=w;cv.height=h;SW=w;SH=h}
+let SW=1920,SH=1080;addEventListener('resize',fit);fit();
+document.getElementById('chips').innerHTML=C.map(c=>`<div class="chip" id="chip-${c.id}"><b>${c.name}</b><span></span></div>`).join('');
+function burst(){const x=SW*(.1+Math.random()*.8),y=SH*(.08+Math.random()*.35),col=`hsl(${Math.random()*360|0},100%,68%)`;for(let i=0;i<110;i++){const a=Math.random()*6.28,sp=Math.random()*7+2;P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:70+Math.random()*40,col})}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOLD=12000,PARTY=3*60000;let idx=0,shownAt=Date.now(),active=null;
+function show(c){if(active===c)return;C.forEach(x=>{const el=document.getElementById(x.id);if(x===c){el.classList.remove('gone');el.classList.add('on')}else if(el.classList.contains('on')){el.classList.remove('on');el.classList.add('gone');setTimeout(()=>el.classList.remove('gone'),1300)}});C.forEach(x=>document.getElementById('chip-'+x.id).classList.toggle('on',x===c));active=c;shownAt=Date.now()}
+function pick(now){
+ const lock=C.find(c=>{const d=c.target-now;return (d>0&&d<=60000)||(d<=0&&-d<PARTY)});
+ if(lock)return lock;
+ if(now-shownAt>=HOLD||!active){idx=(C.indexOf(active)+1)%3;return C[idx]}
+ return active}
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+pad(m)+':'+pad(s)}
+function tick(){
+ const now=Date.now();
+ document.getElementById('clock').textContent=new Date(now).toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'})+' Chicago time';
+ C.forEach(c=>{
+  const el=document.getElementById(c.id),d=c.target-now;
+  el.querySelector('.tz').textContent=new Date(now).toLocaleTimeString('en-US',{timeZone:c.tz,hour:'numeric',minute:'2-digit',second:'2-digit'})+' '+c.abbr;
+  const cd=el.querySelector('.cd'),chip=document.querySelector(`#chip-${c.id} span`);
+  if(d>0){const t=Math.ceil(d/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;chip.textContent=fmt(t);
+   cd.innerHTML=t<=10?`<div class="big">${t}</div>`:[[h,'HOURS'],[m,'MINUTES'],[s,'SECONDS']].map(([v,l])=>`<div class="box"><b>${pad(v)}</b><span>${l}</span></div>`).join('');c.done=false}
+  else{chip.textContent='2027!';if(!c.done)cd.innerHTML='<div class="happy">Happy New Year!<small>2027 is here</small></div>';c.done=true}
+  if(c.id==='ny'){const b=document.getElementById('ball');const f=d>0&&d<60000?1-d/60000:d<=0?1:0;b.setAttribute('cy',74+f*44);b.setAttribute('fill',d<=0?'#ffd84a':'#e8f4ff')}
+ });
+ show(pick(now));
+}
+
+const bub=document.getElementById('bubble'),mouth=document.getElementById('mouth'),eyes=document.getElementById('eyes');
+let voice=false,lastLine='',talkUntil=0,lastKey='';
+const say=t=>{if(t===lastLine)return;lastLine=t;bub.classList.add('hide');setTimeout(()=>{bub.textContent=t;bub.classList.remove('hide')},350);talkUntil=Date.now()+Math.min(4000,t.length*70);
+ if(voice&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}};
+document.getElementById('talk').addEventListener('click',e=>{voice=!voice;e.target.textContent='Host voice: '+(voice?'on':'off');if(voice){lastLine='';say("Hi everyone! I'm Confetti, your host for tonight!")}else try{speechSynthesis.cancel()}catch(e){}});
+const intros={ny:['Live from the Big Apple!','Times Square is packed tonight!','The ball is ready to drop!'],chi:['Hello, Chicago!','Lights are on at Willis Tower!','The Bean is looking shiny tonight!'],la:['Greetings from Hollywood!','The Hollywood sign is glowing!','Palm trees and party time, LA!']};
+const wordy=ms=>{const m=Math.round(ms/60000);if(m>=120)return Math.round(m/60)+' hours';if(m>=60)return '1 hour and '+(m-60)+' minutes';return m<=1?'one minute':m+' minutes'};
+function host(now){
+ if(!active)return;const d=active.target-now,t=Math.ceil(d/1000);let key,line;
+ if(d>0&&t<=10){key=active.id+t;line=String(t)+'!'}
+ else if(d>0&&t<=60){key=active.id+'min';line='Under a minute to go, '+active.name+'! Get ready!'}
+ else if(d<=0&&-d<3*60000){key=active.id+'hny';line='Happy New Year, '+active.name+'! Welcome to 2027!'}
+ else if(d<=0){key=active.id+'done'+Math.floor(now/12000);line=active.name+' is already partying in 2027!'}
+ else{const slot=Math.floor(now/12000)%3;key=active.id+'i'+slot+Math.floor(now/12000);line=intros[active.id][slot]+' '+wordy(d)+' to midnight.'}
+ if(key!==lastKey){lastKey=key;say(line)}
+ const talking=now<talkUntil;mouth.style.transform=talking?`scaleY(${(.4+Math.abs(Math.sin(now/90))*1.2).toFixed(2)})`:'scaleY(.6)';
+ eyes.style.transform=(now%4000)<140?'scaleY(.1)':'none';eyes.style.transformOrigin='150px 158px'}
+function anim(){
+ const now=Date.now();host(now);
+ if(active&&active.done&&now-active.target<30*60000&&!reduce&&Math.random()<.07)burst();
+ ctx.clearRect(0,0,SW,SH);
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l--;if(p.l<=0){P.splice(i,1);continue}ctx.globalAlpha=Math.min(1,p.l/40);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;
+ requestAnimationFrame(anim)}
+tick();setInterval(tick,250);anim();
+document.getElementById('fs').addEventListener('click',()=>{const e=document.documentElement;(document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?.())?.catch?.(()=>{})});
+}
+</script>
+</body></html>
